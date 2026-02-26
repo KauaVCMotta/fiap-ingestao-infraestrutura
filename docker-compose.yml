@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  datadog-agent:
+    image: gcr.io/datadoghq/agent:7
+    container_name: dd-agent-infra
+    environment:
+      - DD_API_KEY=6c62b6dc0dfcad30acddd73cfc0a9edb
+      - DD_SITE=us5.datadoghq.com
+      - DD_APM_ENABLED=true
+      - DD_LOGS_ENABLED=true
+      - DD_DOGSTATSD_NON_LOCAL_TRAFFIC=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc/:/host/proc/:ro
+      - /sys/fs/cgroup/:/host/sys/fs/cgroup:ro
+      - ./datadog/conf.d/sqlserver.d:/etc/datadog-agent/conf.d/sqlserver.d:ro
+    networks:
+      - fiap-ingestao-network
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: fiap-ingestao-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - fiap-ingestao-network
+
+networks:
+  fiap-ingestao-network:
+    external: true

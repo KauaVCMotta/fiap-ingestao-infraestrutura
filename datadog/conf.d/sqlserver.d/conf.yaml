@@ -1,0 +1,6 @@
+init_config:
+
+instances:
+  - host: "fiap-ingestao-sqlserver,1433"
+    connector: odbc
+    connection_string: "Driver={ODBC Driver 18 for SQL Server};Server=fiap-ingestao-sqlserver,1433;Database=FIAPIngestao;Uid=sa;Pwd=YourStrong!Passw0rd;Encrypt=no;TrustServerCertificate=yes;"
